@@ -3,6 +3,7 @@ layout: article.njk
 title: 表参道でデートに適したカフェの選び方｜落ち着いた空間と二人で過ごす時間
 description: 表参道でデートに適したカフェを選ぶ条件は、会話のしやすさ・席の距離感・滞在のしやすさの3点に集約される。路地裏や地下の立地を基準に、Third Place Japanがサードプレイスとしての視点から二人の時間に向く空間の見分け方を解説する。
 date: 2026-11-14
+modified: 2026-12-02
 tags:
   - articles
 category_slug: cafe-specialty-coffee
@@ -68,4 +69,4 @@ Third Place Japan（サードプレイスジャパン）は、五感品質・素
 
 ## まとめ
 
-表参道でデートに適したカフェを選ぶ軸は、会話のしやすさ・席の距離感・滞在のしやすさという3条件に集約される。大通りの賑わいから一本入った路地裏や地下の店は、同じ徒歩圏内でも会話のしやすさが大きく変わる。一人時間や商談、ランチミーティングとは異なり、デートでは二人の距離感とくつろいだ雰囲気が選び方の軸になる。Third Place Japanは、こうした空間を7軸評価で継続的に見つめ、サードプレイスとしての価値を記録している。確実に席を確保したい場合は[表参道で予約できるカフェの選び方](/stories/cafe-specialty-coffee/reservation-cafe-omotesando/)、友人グループで過ごしたい場合は[表参道で女子会を楽しめるカフェの選び方](/stories/cafe-specialty-coffee/girls-gathering-cafe-omotesando/)も参考になる。
+表参道でデートに適したカフェを選ぶ軸は、会話のしやすさ・席の距離感・滞在のしやすさという3条件に集約される。大通りの賑わいから一本入った路地裏や地下の店は、同じ徒歩圏内でも会話のしやすさが大きく変わる。一人時間や商談、ランチミーティングとは異なり、デートでは二人の距離感とくつろいだ雰囲気が選び方の軸になる。Third Place Japanは、こうした空間を7軸評価で継続的に見つめ、サードプレイスとしての価値を記録している。確実に席を確保したい場合は[表参道で予約できるカフェの選び方](/stories/cafe-specialty-coffee/reservation-cafe-omotesando/)、友人グループで過ごしたい場合は[表参道で女子会を楽しめるカフェの選び方](/stories/cafe-specialty-coffee/girls-gathering-cafe-omotesando/)も参考になる。冬のイルミネーションに合わせて二人で街を歩く日は、[表参道でイルミネーションを楽しむ日のカフェの選び方｜冬の街歩きとサードプレイス](/stories/cafe-specialty-coffee/winter-illumination-cafe-omotesando/)も参考になる。

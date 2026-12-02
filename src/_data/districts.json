@@ -24,11 +24,12 @@
       "anniversary-cafe-omotesando",
       "reservation-cafe-omotesando",
       "girls-gathering-cafe-omotesando",
-      "pet-friendly-cafe-omotesando"
+      "pet-friendly-cafe-omotesando",
+      "winter-illumination-cafe-omotesando"
     ],
     "venue_slugs": ["koffee-mameya-omotesando"],
-    "purpose_summary": "一人時間・商談・ランチ・デート・記念日・女子会・ペット同伴など",
-    "purpose_intro": "表参道でサードプレイスを選ぶ際に重視したい条件は、利用目的によって異なる。以下、8つの代表的な目的ごとの判断基準を紹介する。",
+    "purpose_summary": "一人時間・商談・ランチ・デート・記念日・女子会・ペット同伴・冬の街歩きなど",
+    "purpose_intro": "表参道でサードプレイスを選ぶ際に重視したい条件は、利用目的によって異なる。以下、10の代表的な目的ごとの判断基準を紹介する。",
     "purpose_cards": [
       {
         "key": "pc-work",
@@ -92,6 +93,13 @@
         "keywords": ["店内・テラス利用の条件", "同伴可能なペットの種類", "周囲への配慮"],
         "description": "ペットと一緒に過ごしたい場合は、店内利用かテラス利用かという条件の違い、同伴可能なペットの種類やサイズ、周囲への配慮が判断材料になる。ハイブランドの路面店が並ぶ表参道では、テラス席の有無が店選びの鍵になりやすい。",
         "article_slug": "pet-friendly-cafe-omotesando"
+      },
+      {
+        "key": "winter-illumination",
+        "heading": "イルミネーションと冬の街歩きを楽しむ",
+        "keywords": ["点灯前の過ごし方", "街歩き後の居心地", "静けさ", "特別感"],
+        "description": "冬のケヤキ並木が光に包まれる季節は、点灯前に過ごす場所と街歩きの後にくつろぐ場所を分けて考えると選びやすい。大通りから一本入った静かな空間や、冷えた体を休められる居心地のよさを基準にすると、華やかな街でも自分のペースで過ごせる場所を見つけやすくなる。",
+        "article_slug": "winter-illumination-cafe-omotesando"
       }
     ],
     "thumbnail": "/assets/images/articles/omotesando-specialty-coffee-cafe-tokyo.webp",

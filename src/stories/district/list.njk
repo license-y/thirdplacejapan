@@ -127,6 +127,59 @@ canonical: "/stories/district/"
     {% endfor %}
   </div>
 
+  {# 新着記事（2026-12-02追加）：公開済み商業エリアのpurpose_article_slugsに登録された記事を日付降順で表示（データ駆動） #}
+  {% set districtArticleSlugs = [] %}
+  {% for d in districts | publishedDistricts %}
+    {% for s in d.purpose_article_slugs or [] %}{% if districtArticleSlugs.push(s) %}{% endif %}{% endfor %}
+  {% endfor %}
+  {% set districtLatestArticles = collections.articles | rejectLang("en") | articlesBySlugs(districtArticleSlugs) | head(6) %}
+  {% if districtLatestArticles.length %}
+  <section id="district-latest" class="mb-16" data-aos="fade-up">
+    <div class="flex items-baseline gap-3 mb-2">
+      <p class="label">LATEST ARTICLES</p>
+    </div>
+    <h2 class="font-serif text-2xl font-light text-dark mb-2">新着記事</h2>
+    <p class="text-sm text-muted mb-6">東京エリアガイドに新しく追加された、目的別の専門記事</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {% for post in districtLatestArticles %}
+      {% set postCat = categories | findCategoryBySlug(post.data.category_slug) %}
+      <a href="{{ post.url }}" class="group flex flex-col bg-white border border-gold/40 hover:border-gold rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/30">
+        <div class="aspect-[16/9] overflow-hidden bg-ivory">
+          {% if post.data.thumbnail %}
+          <img src="{{ post.data.thumbnail }}" alt="{{ post.data.title }}"
+               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+               loading="lazy" decoding="async">
+          {% endif %}
+        </div>
+        <div class="p-5 flex flex-col flex-1">
+          <div class="flex items-center flex-wrap gap-2 mb-2">
+            {% if postCat %}
+            <span class="inline-block text-[10px] text-gold border border-gold/60 rounded-full px-2 py-0.5 leading-tight">{{ postCat.name_ja }}</span>
+            {% endif %}
+            {% if post.data.area_name %}<span class="text-xs text-muted font-medium">{{ post.data.area_name }}</span>{% endif %}
+            <span class="new-badge hidden text-gold border border-gold text-[10px] font-medium tracking-widest px-2.5 py-0.5 rounded-full" data-publish="{{ post.date | dateISO }}">NEW</span>
+          </div>
+          <h3 class="font-serif text-base font-normal text-dark group-hover:text-gold transition-colors leading-snug mb-2" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">{{ post.data.title }}</h3>
+          {% if post.data.description %}
+          <p class="text-xs text-text leading-relaxed mb-3" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">{{ post.data.description }}</p>
+          {% endif %}
+          <p class="text-[10px] text-muted mt-auto">{{ post.date | dateJa }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    <script>
+    (function() {
+      var today = new Date(); today.setHours(0, 0, 0, 0);
+      document.querySelectorAll('#district-latest .new-badge').forEach(function(badge) {
+        var pub = new Date(badge.dataset.publish); pub.setHours(0, 0, 0, 0);
+        if ((today - pub) / 86400000 <= 3) badge.classList.remove('hidden');
+      });
+    })();
+    </script>
+  </section>
+  {% endif %}
+
   <div class="border border-gold/40 rounded-xl px-8 py-6 text-center" data-aos="fade-up">
     <p class="label mb-3">東京地域ガイド</p>
     <p class="text-sm text-muted leading-relaxed mb-5">
