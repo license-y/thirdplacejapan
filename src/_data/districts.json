@@ -25,7 +25,8 @@
       "reservation-cafe-omotesando",
       "girls-gathering-cafe-omotesando",
       "pet-friendly-cafe-omotesando",
-      "winter-illumination-cafe-omotesando"
+      "winter-illumination-cafe-omotesando",
+      "christmas-date-cafe-omotesando"
     ],
     "venue_slugs": ["koffee-mameya-omotesando"],
     "purpose_summary": "一人時間・商談・ランチ・デート・記念日・女子会・ペット同伴・冬の街歩きなど",
@@ -99,7 +100,8 @@
         "heading": "季節のイベント・街歩きを楽しむ",
         "keywords": ["季節の体験", "街歩き", "休憩・居心地", "特別感"],
         "description": "イルミネーションや季節のイベントを楽しむ際は、街歩きの前後に過ごす場所も大切になる。時間帯や混雑状況、空間の居心地を考慮することで、季節ならではの特別な時間を楽しみやすくなる。",
-        "article_slug": "winter-illumination-cafe-omotesando"
+        "article_slug": "winter-illumination-cafe-omotesando",
+        "article_slugs": ["winter-illumination-cafe-omotesando", "christmas-date-cafe-omotesando"]
       }
     ],
     "thumbnail": "/assets/images/articles/omotesando-specialty-coffee-cafe-tokyo.webp",
@@ -138,7 +140,8 @@
       "reservation-cafe-kitasando-sendagaya",
       "gluten-free-lunch-kitasando-sendagaya",
       "vegan-lunch-kitasando-sendagaya",
-      "coffee-experience-kitasando-sendagaya"
+      "coffee-experience-kitasando-sendagaya",
+      "reading-cafe-kitasando-sendagaya"
     ],
     "venue_slugs": ["green-beans-coffee-shibuya"],
     "purpose_summary": "静かな時間・ランチ・ビジネス利用・記念日・食事条件・コーヒー体験など",
@@ -148,8 +151,9 @@
         "key": "solo-time",
         "heading": "静かな一人時間を楽しむ",
         "keywords": ["座席の配置", "物音の少なさ", "長居のしやすさ"],
-        "description": "一人時間を重視するなら、座席の配置・物音の少なさ・長居のしやすさが判断基準になる。奥まった一人掛けの席や抑えたBGM、急かされない雰囲気があるかを確認すると選びやすい。",
-        "article_slug": "quiet-cafe-kitasando-sendagaya"
+        "description": "一人時間を重視するなら、座席の配置・物音の少なさ・長居のしやすさが判断基準になる。奥まった一人掛けの席や抑えたBGM、急かされない雰囲気があるかを確認すると選びやすい。読書に没頭したい場合は、手元の明るさや本を広げられる席という視点も加わる。",
+        "article_slug": "quiet-cafe-kitasando-sendagaya",
+        "article_slugs": ["quiet-cafe-kitasando-sendagaya", "reading-cafe-kitasando-sendagaya"]
       },
       {
         "key": "relaxing-lunch",
@@ -248,7 +252,8 @@
       { "prefecture_slug": "tokyo", "city_slug": "minato-ku", "area_slug": "aoyama" }
     ],
     "pillar_article_slugs": [
-      "aoyama-spa-third-place"
+      "aoyama-spa-third-place",
+      "restaurant-dining-aoyama"
     ],
     "purpose_article_slugs": [
       "business-meeting-cafe-aoyama",
@@ -318,11 +323,12 @@
       "anniversary-cafe-lounge-ginza",
       "business-lounge-ginza",
       "anniversary-restaurant-ginza",
-      "date-bar-ginza"
+      "date-bar-ginza",
+      "solo-lounge-ginza"
     ],
     "venue_slugs": ["morioka-shoten-ginza"],
-    "purpose_summary": "記念日・特別な日・仕事・商談・大人のデートなど",
-    "purpose_intro": "銀座でサードプレイスを選ぶ際に重視したい条件は、利用目的によって異なる。以下、3つの代表的な目的ごとの判断基準を紹介する。",
+    "purpose_summary": "記念日・特別な日・仕事・商談・大人のデート・一人時間など",
+    "purpose_intro": "銀座でサードプレイスを選ぶ際に重視したい条件は、利用目的によって異なる。以下、4つの代表的な目的ごとの判断基準を紹介する。",
     "purpose_cards": [
       {
         "key": "anniversary",
@@ -345,6 +351,13 @@
         "keywords": ["カウンターかテーブルか", "会話のしやすさ", "落ち着ける時間帯"],
         "description": "大人のデートを楽しむなら、カウンターかテーブルか、会話のしやすさ、落ち着ける時間帯が判断材料になる。一人で静かに向き合う文化が根づく銀座のバーでも、二人の時間に適した条件を押さえれば、落ち着いた夜を過ごしやすくなる。",
         "article_slug": "date-bar-ginza"
+      },
+      {
+        "key": "solo-time",
+        "heading": "静かな一人時間を楽しむ",
+        "keywords": ["静けさ", "席の独立性", "滞在の自由度"],
+        "description": "ひとりで静かに過ごす時間を重視するなら、静けさ・席の独立性・滞在の自由度が判断基準になる。老舗文化が育てた品格を持つ銀座には、ホテルラウンジをはじめ、街の喧騒から離れて自分の時間に向き合える場所が点在する。",
+        "article_slug": "solo-lounge-ginza"
       }
     ],
     "thumbnail": "/assets/images/articles/ginza-cafe-third-place-tokyo.webp",

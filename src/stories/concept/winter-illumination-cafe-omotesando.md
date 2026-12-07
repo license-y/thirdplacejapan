@@ -3,6 +3,7 @@ layout: article.njk
 title: 表参道でイルミネーションを楽しむ日のカフェの選び方｜冬の街歩きとサードプレイス
 description: 表参道でイルミネーションを楽しむ日のカフェは、点灯前・街歩き後という時間帯と目的で選ぶと失敗しにくい。2026年の開催情報とともに、静けさや特別感など冬のサードプレイスの選び方をThird Place Japanが解説する。
 date: 2026-12-02
+modified: 2026-12-07
 tags:
   - articles
 category_slug: cafe-specialty-coffee
@@ -67,7 +68,7 @@ thumbnail: /assets/images/articles/winter-illumination-tree-lined-avenue-tokyo-n
 
 同じイルミネーションの日でも、誰と、どんな目的で過ごすかによって、選ぶべき場所の条件は変わる。
 
-**デート・記念日で過ごす場合**は、会話のしやすさと二人の距離感、そして日常から少し離れた特別感が鍵になる。日常的な二人の時間の選び方は[表参道でデートに適したカフェの選び方](/stories/cafe-specialty-coffee/date-cafe-omotesando/)、誕生日や記念日など特別な一日の選び方は[表参道で記念日に過ごしたいカフェの選び方](/stories/cafe-specialty-coffee/anniversary-cafe-omotesando/)で詳しく解説している。クリスマスや年末など特別な日の予定が重なりやすい12月は、予約の可否も早めに確認しておきたい。
+**デート・記念日で過ごす場合**は、会話のしやすさと二人の距離感、そして日常から少し離れた特別感が鍵になる。日常的な二人の時間の選び方は[表参道でデートに適したカフェの選び方](/stories/cafe-specialty-coffee/date-cafe-omotesando/)、誕生日や記念日など特別な一日の選び方は[表参道で記念日に過ごしたいカフェの選び方](/stories/cafe-specialty-coffee/anniversary-cafe-omotesando/)で詳しく解説している。クリスマス当日の予約や混雑を見据えた二人の時間の計画は[表参道でクリスマスデートを楽しむカフェの選び方](/stories/cafe-specialty-coffee/christmas-date-cafe-omotesando/)にまとめている。クリスマスや年末など特別な日の予定が重なりやすい12月は、予約の可否も早めに確認しておきたい。
 
 **一人で過ごす場合**は、静けさと自分のペースを守れることを優先したい。光の余韻を感じながら本を読む、手帳に一年を振り返るといった過ごし方には、席間隔が広く、長居を前提にした空間が向いている。
 

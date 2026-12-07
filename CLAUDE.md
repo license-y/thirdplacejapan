@@ -3028,7 +3028,7 @@ Third Place Japanはカフェ専門メディアではなく、**15カテゴリ�
 
 | 利用目的 | 共通見出し | 該当エリア |
 |---|---|---|
-| 一人時間 | 静かな一人時間を楽しむ | 表参道・北参道千駄ヶ谷 |
+| 一人時間 | 静かな一人時間を楽しむ | 表参道・北参道千駄ヶ谷・銀座 |
 | ランチ | ゆっくりランチを楽しむ | 表参道・北参道千駄ヶ谷 |
 | 仕事・商談 | 仕事・商談に利用する | 表参道・北参道千駄ヶ谷・青山・銀座 |
 | 旅行・インバウンド | 旅行・観光の合間に過ごす | 北参道千駄ヶ谷 |
@@ -3315,6 +3315,41 @@ TPJについて：TPJ編集長 / TPJ編集部 / TPJ公式ガイドライン / �
 # 実装ログ
 
 ## 2026-12-07
+
+### 新規4記事制作（クリスマスデート／読書／青山レストランガイド／銀座一人時間ラウンジ）＋4商業エリアへのカード連携
+
+**対象ファイル（新規）**
+- `src/stories/concept/christmas-date-cafe-omotesando.md`（表参道・`cafe-specialty-coffee`・URL `/stories/cafe-specialty-coffee/christmas-date-cafe-omotesando/`）
+- `src/stories/concept/reading-cafe-kitasando-sendagaya.md`（北参道千駄ヶ谷・`cafe-specialty-coffee`・URL `/stories/cafe-specialty-coffee/reading-cafe-kitasando-sendagaya/`）
+- `src/stories/restaurant-dining-aoyama.md`（青山・`restaurant-dining`・**ピラー**・`permalink: /stories/restaurant-dining/aoyama/`）
+- `src/stories/concept/solo-lounge-ginza.md`（銀座・`hotel-lounge`・URL `/stories/hotel-lounge/solo-lounge-ginza/`）
+- 新規画像4点（`public/assets/images/articles/`）
+
+**対象ファイル（既存編集）**：`src/_data/districts.json`（4エリアのカード連携）、逆リンク＋`modified: 2026-12-07`追加8本（`date-cafe-omotesando`・`winter-illumination-cafe-omotesando`・`quiet-cafe-kitasando-sendagaya`・`pc-work-cafe-kitasando-sendagaya`・`relaxing-lunch-restaurant-aoyama`・`anniversary-restaurant-aoyama`・`hotel-lounge-ginza`・`business-lounge-ginza`）
+
+**各記事の役割と重複回避**
+- ①クリスマスデート：既存のデート記事（通年）・イルミネーション記事（街歩き）と役割を分け、**クリスマス当日の計画・予約・混雑・時間帯・動線**に特化。特定時間帯の空席や混雑回避を保証しない表現で統一
+- ②読書：既存`quiet-cafe`（静けさ全般・一人時間）に既に読書節があるため、**読書に固有の条件（手元の明るさ・本を広げられる席・長居のしやすさ・蔵書/ブックカフェ）**に特化。`quiet-cafe`の読書節は概要を残しつつ本記事へ誘導する軽微な整理を実施（承認済み）。`pc-work`とも行為軸の違いを明示
+- ③青山レストランガイド：欠けていたレストラン基盤記事（ピラー）を新設。既存ピラー（ginza/omotesando）のH2構成・店名非掲載の条件描写型を踏襲し、ガイド型タイトルを採用。既存スポーク2本（relaxing-lunch/anniversary restaurant aoyama）とハブ↔スポークで双方向リンク。**青山の`pillar_article_slugs`に登録**
+- ④銀座一人時間ラウンジ：ピラー（`hotel-lounge-ginza`＝総論）・`business-lounge-ginza`（商談）と目的を分け、**ソロの静けさ・上質な居心地**に特化。宿泊者以外の可否・料金・予約・滞在時間・服装は施設により異なるため断定しない表現で統一
+
+**目的別カード連携（`districts.json`）**：①は表参道`seasonal-event`カードに`article_slugs`で2記事目として追加（クリスマス＝季節イベント）。②は北参道千駄ヶ谷`solo-time`カードに2記事目として追加（読書＝一人時間の一形態）。③はピラーのためカードなし（`pillar_article_slugs`登録）。④は銀座に新規`solo-time`カード（`key: solo-time`、見出し「静かな一人時間を楽しむ」、キーワード・説明文はホテルラウンジに限定しない汎用表現で将来カフェ等も追加可能）を新設。結果、**目的別カード 29→30・目的別記事リンク 30→33・青山ピラー 1→2**。公開商業エリア4・業種15は不変。
+
+**画像出典（Unsplash・いずれも取得日2026-12-07・WebP 1280×720・200KB以下・download_location通知送信済み・目視でブランド/看板の写り込みなしを確認）**
+| 記事 | ファイル | 撮影者 | 写真ページ |
+|---|---|---|---|
+| ① | `christmas-date-cafe-warm-lights.webp`（47.1KB） | Roman（@rm_reins） | https://unsplash.com/photos/cozy-restaurant-with-christmas-tree-and-warm-lights-RaTyNpy5_0o |
+| ② | `reading-cafe-open-book-table.webp`（32.0KB） | Alina Daniker（@alinadaniker） | https://unsplash.com/photos/open-book-on-brown-wooden-table-LraGVWMU8wE |
+| ③ | `modern-restaurant-interior-dining.webp`（71.4KB） | Martin Baron（@elmartinbaron） | https://unsplash.com/photos/modern-restaurant-interior-with-warm-lighting-and-seating-3QlfYs8VNc0 |
+| ④ | `hotel-lounge-sofa-window-calm.webp`（72.4KB） | Sasha・Make Stories Studio（@sanfrancisco） | https://unsplash.com/photos/two-sofa-near-windows-qzt0DKKG8Pc |
+
+いずれも撮影地が確認できないため、ファイル名・注記に地名を入れず、本文先頭に既存書式の「※掲載写真はイメージです。〔対象地〕の特定の店舗を撮影したものではありません。Photo by … on Unsplash」注記を付した。②は当初候補（繁体字の書籍＋マグに判読困難な円形ロゴ）を安全側に倒して現候補へ差し替えた。
+
+**技術的注意（③ピラーのpermalink）**：`src/stories/`直下のピラー記事は`concept.11tydata.js`のpermalink規則が効かず、明示`permalink`が無いとルート直下（`/stories/restaurant-dining-aoyama/`）に生成される。既存ピラー（`restaurant-dining-ginza`＝`/stories/restaurant-dining/ginza/`）に倣い`permalink: /stories/restaurant-dining/aoyama/`を明示し、初回ビルドで生じたルート直下の残骸ディレクトリは削除した。`pillar_article_slugs`は`fileSlug`（`restaurant-dining-aoyama`）で解決されるため、URLとfileSlugが異なっても連携は正しく機能する。
+
+**検証結果（ローカルビルド）**：`npm run build`成功（741 HTMLファイル）。サイト全体でJSON-LD 3,200ブロック・パースエラー0件、内部リンク59,101件・リンク切れ0件、title/description/canonical重複0件。4新記事とも可視FAQ5問（計20問）とFAQPage JSON-LD完全一致、description 110〜120字（111/113/116/112）、答えリード・まとめ・サードプレイス4箇所（desc・リード・まとめ・FAQ）を確認。本文は①3,512／②3,558／③3,554／④3,122字（①②は目安2,500〜3,500を僅かに超過するが水増しではない実質的内容）。Pagefind：ja 187→**191**・en 29・計**216→220**。新着記事セクションは新3記事（12-07）が先頭、日付降順・重複排除を確認。GA4（`district_purpose_cards`・`district_latest_articles`）は無変更。GBC・TPJセレクト/認証の施設ページは、共有ウィジェット（関連記事・フッター最新記事）の自動更新のみで施設情報・7軸スコア・JSON-LDは不変。未公開商業エリアなし（`published:false`は0件）。PC・スマホは**静的検証のみ**（新記事は既存`article.njk`・カードは検証済みテンプレートで、CSS・DOM構造変更なし。実機ブラウザ検証は本セッション未実施）。
+
+**本作業の範囲**：STEP 3の4記事一括ローカル実装・検証まで。コミット・プッシュ・本番公開は未実施（STEP 4承認待ち）。コミット時はCRLFのみの差分を戻し、Pagefind再生成ファイルと新規生成物のみを含める運用とする（既存の運用に準拠）。英語版4記事・第5商業エリア「丸の内」は今回のスコープ外。
 
 ### 表参道の季節イベントカードを汎用化（purpose_key変更）＋予約記事への季節逆リンク追加（STEP 3）
 
