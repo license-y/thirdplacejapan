@@ -291,9 +291,10 @@ og_type: "article"
   {% set hasBeanVarieties = venue.bean_varieties_count %}
   {% set hasWifiPower = venue.amenity_features and "Wi-Fi" in venue.amenity_features and "電源" in venue.amenity_features %}
   {% set hasGlutenFree = venue.tags and "グルテンフリー" in venue.tags %}
+  {% set hasVegan = venue.diet_vegan_confirmed and venue.tags and "ヴィーガン" in venue.tags %}
   {% set hasPetFriendly = venue.tags and "店内ペット同伴可" in venue.tags %}
   {% set showNonSmoking = venue.smoking_allowed == false %}
-  {% set hasAmenityBadge = hasRoast or hasBeanVarieties or hasWifiPower or hasGlutenFree or hasPetFriendly or showNonSmoking %}
+  {% set hasAmenityBadge = hasRoast or hasBeanVarieties or hasWifiPower or hasGlutenFree or hasVegan or hasPetFriendly or showNonSmoking %}
   <div class="mb-12 bg-stone-50 border border-gold/30 rounded-xl px-5 py-4" data-aos="fade-up">
     <div class="flex flex-wrap gap-x-8 gap-y-3 text-sm">
       {% if venue.opening_hours_display %}
@@ -335,6 +336,11 @@ og_type: "article"
       {% if hasGlutenFree %}
       <span class="flex items-center justify-center gap-1.5 text-xs px-3 py-2 rounded-full bg-white border border-gold/50" style="color:#3D2B1F;">
         <i data-lucide="wheat-off" class="w-3.5 h-3.5 shrink-0"></i>グルテンフリー対応
+      </span>
+      {% endif %}
+      {% if hasVegan %}
+      <span class="flex items-center justify-center gap-1.5 text-xs px-3 py-2 rounded-full bg-white border border-gold/50" style="color:#3D2B1F;">
+        <i data-lucide="sprout" class="w-3.5 h-3.5 shrink-0"></i>ヴィーガン対応
       </span>
       {% endif %}
       {% if hasPetFriendly %}

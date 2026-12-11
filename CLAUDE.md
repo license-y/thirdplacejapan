@@ -1027,11 +1027,13 @@ venue.purpose_highlights配列の順序（key:"coffee-experience"を除く）
 - `diet_gluten_free_keywords` / `diet_gluten_free_keywords_en`
 - `diet_gluten_free_article` / `diet_gluten_free_article_en`（関連記事リンク。従来diet情報ブロックにはリンクが一切なかったが、この改修で初めて記事への導線とGA計測が付与された）
 
-**12月のヴィーガン追加手順**：GBCのヴィーガンメニュー提供開始が確認でき次第、以下のみで反映される（テンプレート変更不要）。
-1. `diet_vegan_confirmed`を`true`に変更
-2. `diet_vegan_keywords`（例：`["ヴィーガンワンプレート", "和のヴィーガンスイーツ"]`）を追加
-3. `diet_vegan_article`に`/stories/cafe-specialty-coffee/vegan-lunch-kitasando-sendagaya/`を設定
-4. 英語版も同時対応する場合は`diet_vegan_keywords_en`・`diet_vegan_text_en`（既存）・`diet_vegan_article_en`（EN記事があれば）を設定
+**12月のヴィーガン追加手順（✅2026-12-11実施済み。詳細は実装ログ2026-12-11参照）**：GBCのヴィーガンメニュー提供開始（2026年12月）に伴い、以下を実施した。
+1. `diet_vegan_confirmed`を`true`に変更 ✅
+2. `diet_vegan_keywords`を追加（実際は未確認の個別料理名を避け、`["植物性食材", "ヴィーガンランチ"]`を採用）✅
+3. `diet_vegan_article`に`/stories/cafe-specialty-coffee/vegan-lunch-kitasando-sendagaya/`を設定 ✅
+4. 英語版は`diet_vegan_keywords_en`（`["Plant-based ingredients", "Vegan lunch"]`）・`diet_vegan_text_en`を更新。EN記事は未存在のため`diet_vegan_article_en`は未設定（JAフォールバック＋注記）✅
+   - あわせて`tags`に「ヴィーガン」/`tags_en`に「Vegan」、`body`/`body_en`の実用面段落にヴィーガン記述、FAQ（ja/en各1問）を追加。設備バッジ（venue.njk/venue-en.njk）に「ヴィーガン対応」/「Vegan Options」（Lucide `sprout`）、カード見出しは「ヴィーガン料理を楽しむ」/「Enjoy Vegan Dining」に設定（`venue-purpose-highlights.njk`）
+   - **注意**：当初の`diet_vegan_text`にあった個別料理名（高野豆腐入り大豆ハンバーグ等）は、正式メニューでの確認が取れないため削除し、体験重視の汎用文言に置き換えた（未確認の料理名・原材料は掲載しない方針）
 
 ### 英語版の段階的実装（2026-11-24確定方針）
 
@@ -3319,6 +3321,42 @@ TPJについて：TPJ編集長 / TPJ編集部 / TPJ公式ガイドライン / �
 # 実装ログ
 
 ## 2026-12-11
+
+### GBC（Green Beans Coffee・Flagship）ヴィーガン料理対応情報の追加（2026年12月提供開始に伴う施設情報更新）
+
+**対象ファイル**：`src/_data/venues.json`（GBCブロックのみ）／`src/_layouts/venue.njk`・`src/_layouts/venue-en.njk`（設備バッジ）／`src/_includes/venue-purpose-highlights.njk`（ヴィーガンカード見出し）
+
+**背景**：GBCが2026年12月よりヴィーガン料理の提供を開始したため、2026-11-24ログ「12月のヴィーガン追加手順」に沿って施設情報を更新した。単なるキーワード追加ではなく「食のスタイルが異なる方々も一緒に心地よい食事の時間を過ごせる施設」という視点で表現した。
+
+**データ駆動の仕組み（既存）を最大限活用**：GBCには`diet_vegan_confirmed: false`＋`diet_vegan_text`/`diet_vegan_text_en`が事前に用意されており、`venue-purpose-highlights.njk`が`diet_vegan_confirmed`でカード表示を制御する完全データ駆動設計（グルテンフリーとヴィーガンは別属性として分離管理）。今回は主に`venues.json`のGBCブロック更新で対応した。
+
+**実施内容**
+1. **施設データ（venues.json・GBCのみ）**：`diet_vegan_confirmed` false→**true**。`diet_vegan_text`/`diet_vegan_text_en`を、未確認の個別料理名（高野豆腐入り大豆ハンバーグ等）を含む旧文言から、§9の体験重視の文言（「植物性の食材を使用したヴィーガン料理を用意しています。食のスタイルを大切にしながら、友人や家族と心地よい食事の時間をお過ごしいただけます。」）に更新。`diet_vegan_keywords`（`["植物性食材", "ヴィーガンランチ"]`）・`diet_vegan_keywords_en`（`["Plant-based ingredients", "Vegan lunch"]`）・`diet_vegan_article`（`/stories/cafe-specialty-coffee/vegan-lunch-kitasando-sendagaya/`）を追加。EN記事は未存在のため`diet_vegan_article_en`は設定せず、英語版カードは既存仕様どおりJA記事へフォールバック＋「English version is not yet available」注記
+2. **タグ**：`tags`に「ヴィーガン」、`tags_en`に「Vegan」を追加（グルテンフリー/Gluten-Freeの直後・順序と件数を一致。各27→28件）
+3. **本文**：`body`・`body_en`の実用面段落にヴィーガン料理の記述を自然に追加（§8準拠。EN版は直訳せずネイティブ表現）
+4. **FAQ**：`faq_groups[0]`（ja）・`faq_groups_en[0]`（en）のグルテンフリーFAQ直後にヴィーガンFAQを追加（可視↔JSON-LD完全一致。ja 18→19問・en 19→20問）
+
+**標準表記（今後のヴィーガン対応施設に適用）**
+| 箇所 | 日本語 | 英語 |
+|---|---|---|
+| 施設情報カードの設備バッジ（§6） | ヴィーガン対応 | Vegan Options |
+| サードプレイス関連タグ（§7） | ヴィーガン | Vegan |
+| 「おすすめの過ごし方」カード見出し（§9） | ヴィーガン料理を楽しむ | Enjoy Vegan Dining |
+
+- **設備バッジ**：`venue.njk`・`venue-en.njk`の設備バッジ節に`hasVegan`判定を追加し、グルテンフリー対応バッジの直後に「ヴィーガン対応」/「Vegan Options」バッジ（Lucide `sprout`アイコン・既存バッジと同一スタイル）を追加。`hasAmenityBadge`の条件にも`hasVegan`を加えた。**バッジ表示条件は`venue.diet_vegan_confirmed and tagsに「ヴィーガン」を含む`の両方必須**（STEP 4・2026-12-11の安全性対応）。これにより、確認フラグなしでタグのみを付与した施設が「ヴィーガン対応」と誤表示されるのを防ぐ（カードの表示ゲート`diet_vegan_confirmed`と同じ確認フラグに連動させる設計。グルテンフリーバッジはタグ駆動のまま＝§8の変更禁止対象のため変更せず、結果としてヴィーガンバッジのみ確認フラグ連動という非対称があるが、これは安全側への改善）
+- **カード見出し**：`venue-purpose-highlights.njk`のヴィーガン用`dietItems`の`title`/`title_en`を「ヴィーガン対応」/「Vegan Options」から「ヴィーガン料理を楽しむ」/「Enjoy Vegan Dining」に変更（§9準拠。利用目的主体の見出しスタイル）。グルテンフリーカードの見出し（「グルテンフリー対応」）は変更せず、両者は別属性として独立表示される。このカードは`diet_vegan_confirmed: true`の施設のみ表示されるため、現状はGBCのみが対象
+
+**グルテンフリーとヴィーガンの属性分離**：両者は別の食事条件として、別フィールド（`diet_gluten_free_*`／`diet_vegan_*`）・別タグ・別バッジ・別カード・別FAQで管理する。表示上は「おすすめの過ごし方」の同一グリッド内にグルテンフリー（カード10）→ヴィーガン（カード11）の順で並ぶが、データ・判定は完全に独立。混同しない。
+
+**表現上の注意（§14準拠）**：「ヴィーガン専門店」「完全ヴィーガン」「全メニュー対応」「アレルギーのある方でも安心」「健康効果の断定」等は使用せず、「ヴィーガン料理を提供している事実」のみを記載。未確認の個別料理名・原材料・価格・提供時間は掲載せず（旧`diet_vegan_text`の具体的料理名は削除）、FAQでは「メニューの詳細や原材料、調理環境については、ご注文前に店舗スタッフへご確認ください」と案内。
+
+**検証結果（ローカル）**：`npm run build`成功（747ファイル・Pagefind ja195/en29/計224で不変＝新規ページなし・施設ページは元々data-pagefind-body非設定で索引対象外）。サイト全体JSON-LD 3,224ブロック・パースエラー0件、内部リンク54,902件（vegan記事リンク分+2）・切れ0件、title/description/canonical重複0件。GBC FAQ可視↔JSON-LD一致（ja19/en20・不一致0・vegan各1問）。他施設で`diet_vegan_confirmed: true`・「ヴィーガン」タグを持つのはGBCのみ（他44施設無影響）。`venues.json`差分はGBCブロックのみ（+12/-7行）。7軸スコア・Flagship認証・認証日・URL・予約/電話/地図CTAは不変。**Playwright実機検証**：GBC JA/EN×4幅（1280/430/390/375px）＝8通りで横スクロール0件・コンソールエラー0件。GBC JAの1280pxスクリーンショットで、設備バッジ「ヴィーガン対応」（sprout）がグルテンフリーの次に表示、目的別カード11番「ヴィーガン料理を楽しむ」がグルテンフリー（10番）とコーヒー体験（12番）の間に正しい順序・Quiet Luxuryデザインで表示されることを目視確認。Pagefind検索「ヴィーガン」7件・「Vegan」1件（既存のヴィーガン記事が上位。GBC施設ページは元々索引対象外のため従来通り）。
+
+**変更ファイル一覧**：`src/_data/venues.json`・`src/_layouts/venue.njk`・`src/_layouts/venue-en.njk`・`src/_includes/venue-purpose-highlights.njk`・`CLAUDE.md`＋ビルド生成物（`public/`配下のGBC JA/EN施設ページ等）
+
+**予定時間・実績時間**：予定20〜30分／実績 約25分（12:35:45→13:01:05・ローカル実装＋検証）。STEP 4（コミット・プッシュ・本番公開）は未実施・承認待ち。
+
+**残課題**：EN版ヴィーガン記事（現状はJAフォールバック＋注記）／GBCヴィーガンの正式メニュー確定後の個別料理名・原材料の掲載可否判断／GA4 DebugView実イベント確認（継続課題）。
 
 ### 第5商業エリア「丸の内」新設＋目的別記事3本の新規公開＋既存ホテルラウンジ基盤記事の再利用＋FAQ Q1フォールバック修正
 
