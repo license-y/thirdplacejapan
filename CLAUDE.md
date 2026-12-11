@@ -2877,7 +2877,7 @@ eleventyConfig.addFilter("findArticlesBySlugs", (collection, slugs) => {
 - GA4カスタムディメンション（`district_slug`・`purpose_key`・`article_slug`・`article_category`）の管理画面への登録状況の確認
 - `venue-purpose-highlights.njk`の`data-purpose-key`属性が実際のgtag呼び出しに渡されていない実装漏れ（2026-11-24系の既存実装、2026-11-26時点で発見・報告のみ・修正は対象外）
 - 青山のレストラン基盤記事（ピラー記事）が存在しない点。今回の専門記事2本（⑤⑥）を先行して作成し、基盤記事は今後の制作候補として記録
-- FAQ Q1「〇〇はどこにありますか？」の可視HTML側`{% else %}`分岐欠如（2026-11-25監査で発見・未修正のまま記録済み。第5商業エリア「丸の内」公開前に対応が必要）
+- ~~FAQ Q1「〇〇はどこにありますか？」の可視HTML側`{% else %}`分岐欠如~~ → **2026-12-11修正済み**（第5商業エリア「丸の内」公開に伴い対応。可視FAQ Q1に`{% elif item.slug == 'marunouchi' %}`分岐と`{% else %}{{ item.summary }}`汎用フォールバックを追加。既存4エリアの回答は不変、将来の未定義slugでも可視回答が空欄にならない）
 
 ## 商業エリア・行政エリアの一般利用者向け名称ルール（2026-11-26以降）
 
@@ -3108,7 +3108,7 @@ JSON-LD・可視HTMLの両方がこの`q2AnswerText`・`q4AnswerText`を参照�
 - 「それぞれのエリアについても記事を公開しています」のように複数対象の網羅を主張する文言は、実際に全対象が条件を満たす場合のみ使う。一部のみ・0件の場合に同じ文言を使い回さない（未公開記事・未確認施設の存在を誤認させる表現を避ける、本ファイル「記事品質チェックルール」の精神を商業エリアガイドにも適用）
 - 新規商業エリア追加時は、FAQ全問（質問文・回答文・質問数・質問順）の可視HTML/JSON-LD一致に加え、**未公開エリア向けデフォルト文言（`{% else %}`分岐）が可視HTML側にも存在するか**を必ず確認する
 
-**今回の監査で発見したが未修正（要・別途判断）の関連事項**：Q1「〇〇はどこにありますか？」の可視HTML分岐には、Q3・Q4で2026-11-25に追加したような`{% else %}`（未公開エリア向けデフォルト文言）が存在せず、JSON-LD側は`item.summary`にフォールバックする一方、可視側は空欄になる。4つの公開済みエリアはいずれも`{% if item.slug == %}`の個別分岐でカバーされているため現状は顕在化しないが、将来57エリアを追加する際にこの構造のまま個別分岐を追加し忘れると、可視FAQが空欄になる。Q2・Q4の是正スコープには含まれていなかったため**意図的に未修正のまま残している**。新規エリア追加時、または次回のFAQ監査の際に対応要否を判断すること。
+**（2026-12-11更新：解消済み）** Q1「〇〇はどこにありますか？」の可視HTML分岐には、Q3・Q4で2026-11-25に追加したような`{% else %}`（未公開エリア向けデフォルト文言）が存在せず、可視側が空欄になる潜在不整合があった。第5商業エリア「丸の内」公開に伴い、可視FAQ Q1に`{% else %}{{ item.summary }}`の汎用フォールバックを追加して解消した（JSON-LD側は従来通り`item.summary | dump | safe`にフォールバック。両者とも`item.summary`を出力するため内容一致）。将来57エリアを追加する際、個別`{% elif %}`分岐を書き忘れても可視FAQが空欄にならない。
 
 ## 行政エリアとの重複対応（`findDistrictsByAdminArea`）
 
@@ -3154,6 +3154,7 @@ eleventyConfig.addFilter("findDistrictsByAdminArea", (districts, prefSlug, cityS
 
 ## 新規商業エリア追加時の標準フロー
 
+0. **【最初に必ず実施・2026-12-11追加】対象エリアの基盤記事（業種×エリアのピラー記事）が既に存在しないかを最初に確認する**。`find src/stories -iname "*{エリアslug}*"`・`grep -rl "area_slug: {エリアslug}" src/stories/`で、同一主題のピラー記事・目的別記事が既に公開済みでないかを洗い出す。**存在する場合は新規作成せず、`pillar_article_slugs`への登録（ピラー）または差別化（目的別記事）で再利用する**。丸の内（第5商業エリア）では、エリアガイド新設前から`hotel-lounge-marunouchi`（`/stories/hotel-lounge/marunouchi/`）という高品質なホテルラウンジ基盤記事が既に公開されており、これを新規作成せず再利用した。この確認を怠ると、同一slug・同一主題の重複記事（カニバリゼーション）を生むリスクがある
 1. 既存記事を調査し、対象エリアの`pillar_article_slugs`（業種×エリア記事）・`venue_slugs`（実在するTPJセレクト/認証施設）の候補を確認する。架空・未確認の施設情報は入れない
 2. 隣接・重複する既存の商業エリア・行政エリアがないか確認し、重複がある場合は内容の差別化ポイント（「〇〇との違い」）を本文に明記する
 3. `districts.json`にエントリを追加（`neighboring_districts`は双方向に設定）
@@ -3174,14 +3175,17 @@ eleventyConfig.addFilter("findDistrictsByAdminArea", (districts, prefSlug, cityS
 
 **背景**：`src/_data/districts.json`・`src/stories/district/index.njk`（商業エリアガイド）・`src/stories/cafe-specialty-coffee-kitasando-sendagaya.md`の計3ファイル・15箇所で「ダガヤサンド」という表記揺れが見つかり、「ダガヤサンドウ」に統一した（2026-11-22監査・修正）。`project-docs/AEO-PLAYBOOK.md`・`project-docs/STORIES-SITE-SPEC.md`は監査時点で既に「ダガヤサンドウ」表記だったため変更不要だった。
 
-## 現在の公開済み商業エリア（2026-11-24時点）
+## 現在の公開済み商業エリア（2026-12-11時点）
 
 | slug | 名称 | 行政エリア | 目的別記事 |
 |---|---|---|---|
-| `omotesando` | 表参道 | 渋谷区神宮前／港区青山 | 一人時間・商談・ランチ・PC作業・デート・記念日・予約・女子会（8本） |
-| `kitasando-sendagaya` | 北参道・千駄ヶ谷 | 渋谷区千駄ヶ谷 | 静か・ランチ・ビジネス利用・インバウンド・記念日・PC作業・ペット同伴・女子会/友人・予約・グルテンフリー・ヴィーガン（11本） |
-| `aoyama` | 青山 | 港区青山 | 商談・ミーティング／アート×カフェ（2本） |
-| `ginza` | 銀座 | 中央区銀座 | 記念日／商談ホテルラウンジ（2本） |
+| `omotesando` | 表参道 | 渋谷区神宮前／港区青山 | 一人時間・商談・ランチ・PC作業・デート・記念日・予約・女子会・季節イベント（10カード） |
+| `kitasando-sendagaya` | 北参道・千駄ヶ谷 | 渋谷区千駄ヶ谷 | 静か・ランチ・ビジネス利用・インバウンド・記念日・PC作業・ペット同伴・女子会/友人・予約・グルテンフリー・ヴィーガン・コーヒー体験（12カード） |
+| `aoyama` | 青山 | 港区青山 | 商談・ミーティング／アート×カフェ／ゆっくりランチ／記念日（4カード） |
+| `ginza` | 銀座 | 中央区銀座 | 記念日／商談ホテルラウンジ／大人のデート／一人時間（4カード） |
+| `marunouchi` | 丸の内 | 千代田区丸の内 | 商談・打ち合わせ／ゆっくりランチ／記念日（3カード・新規3記事＋既存ホテルラウンジ基盤記事を再利用） |
+
+（2026-12-11時点：公開商業エリア5・目的別カード33・カード→記事リンク36・Pagefind日本語195/英語29/計224）
 
 ---
 
@@ -3313,6 +3317,46 @@ TPJについて：TPJ編集長 / TPJ編集部 / TPJ公式ガイドライン / �
 ---
 
 # 実装ログ
+
+## 2026-12-11
+
+### 第5商業エリア「丸の内」新設＋目的別記事3本の新規公開＋既存ホテルラウンジ基盤記事の再利用＋FAQ Q1フォールバック修正
+
+**対象ファイル（新規）**
+- 新規記事3本：`src/stories/concept/business-lounge-marunouchi.md`（`/stories/hotel-lounge/business-lounge-marunouchi/`・`hotel-lounge`）・`relaxing-lunch-restaurant-marunouchi.md`（`/stories/restaurant-dining/relaxing-lunch-restaurant-marunouchi/`・`restaurant-dining`）・`anniversary-restaurant-marunouchi.md`（`/stories/restaurant-dining/anniversary-restaurant-marunouchi/`・`restaurant-dining`）
+- 新規画像4点（`public/assets/images/articles/`）
+
+**対象ファイル（既存編集）**：`src/_data/districts.json`（丸の内エントリを末尾に追加＋銀座`neighboring_districts`に`marunouchi`を双方向追記）、`src/stories/district/index.njk`（丸の内の`{% elif %}`を8箇所追加＋可視FAQ Q1に`{% else %}{{ item.summary }}`汎用フォールバックを追加）、`src/stories/district/list.njk`（FAQ「4つ」→「5つ」＋丸の内を実数に追記）、`src/stories/hotel-lounge-marunouchi.md`（②への逆リンク＋エリアガイドリンク追加・`modified: 2026-12-11`）、`src/stories/concept/anniversary-restaurant-ginza.md`（④への逆リンク・`modified`新設）、`src/stories/concept/relaxing-lunch-restaurant-aoyama.md`（③への逆リンク・`modified`更新）
+
+**STEP構成**：STEP 1（読み取り専用監査・設計）で、提案されていた「ホテルラウンジ基盤記事①」が既存`hotel-lounge-marunouchi.md`（2026-07-02公開・条件描写型ピラー・7軸フル・FAQ5問完備）と完全重複することを発見・報告。ユーザー承認のもと「エリアガイド新設＋既存基盤記事1本の再利用＋新規目的別記事3本」に方針変更し、STEP 2・STEP 3を一括実施した。
+
+**丸の内エリアの設計**：コンセプト「ビジネスと文化が交わる、上質な時間」。皇居と東京駅に挟まれた千代田区丸の内（`administrative_refs`: tokyo/chiyoda-ku/marunouchi、areas.json登録済み）。ビジネス限定にせず観光・記念日・一人時間にも開く設計。`venue_slugs: []`（千代田区のvenueは神田の2件のみで丸の内の該当施設は0件のため、無理に追加しない）。大手町はareas.json未登録のためリンクを生成せず、大手町・有楽町・日本橋を丸の内の一部として扱わない（将来の独立district候補として分離）。`neighboring_areas`は有楽町（chiyoda-ku/yurakucho）・日本橋（chuo-ku/nihonbashi）の登録済み2件。`neighboring_districts`は銀座（双方向）。
+
+**目的別カード3枚**：既存の統一見出し・purpose_keyを踏襲（`business-meeting`「仕事・商談に利用する」／`relaxing-lunch`「ゆっくりランチを楽しむ」／`anniversary`「記念日・特別な日を過ごす」）。keywords・descriptionは業種非限定の汎用表現とし、1カード複数記事対応（`article_slugs`）の仕様も維持。既存ホテルラウンジ基盤記事は`pillar_article_slugs`に登録し、目的別カードには重複登録していない。
+
+**新規3記事の差別化**：②商談は皇居隣接の格式・東京駅直結の待ち合わせ利便・企業中枢の中立地を軸に、機密性の高い商談は個室/会議室が適する旨を明記（銀座`business-lounge-ginza`＝老舗・ホテル上層階とは別角度）。③ランチはオフィス街の平日需要と休日の落ち着き・仲通り/行幸通りの街歩きを軸に（青山`relaxing-lunch-restaurant-aoyama`＝ギャラリー動線とは別、「休日が必ず空いている・長時間滞在できる」等の断定は回避）。④記念日は皇居の緑・高層階の眺望・東京駅赤煉瓦駅舎の記念性を軸に（銀座＝老舗格式、青山＝デザイン性とは別）。全3記事：答えリード・7軸を場所選びの評価基準として説明（未調査施設の実測評価は主張しない）・FAQ各5問（可視↔JSON-LD完全一致）・サードプレイス/third placeを4箇所（desc・リード・まとめ・FAQ）・desc 116〜117字・本文2,638〜2,865字・価格/営業時間/空席/店名の断定なし。公開日は`date: 2026-12-11`（本番公開日に一致。STEP 4で異なる日に公開する場合は要更新）。
+
+**FAQ Q1フォールバック修正**：既知の未修正課題だった「可視FAQ Q1の`{% else %}`分岐欠如（未定義slugで可視回答が空欄）」を、丸の内の`{% elif %}`追加とあわせて解消。可視FAQ Q1に`{% else %}{{ item.summary }}`を追加し、JSON-LD側（`item.summary | dump | safe`）と内容一致。既存4エリアの回答は不変（個別`{% if/elif %}`でカバー）。公開用ダミーエリアは追加していない。
+
+**画像出典（Unsplash・取得日2026-12-11・WebP 1280×720・200KB以下・download_location通知送信済み・目視でブランド/看板の写り込みなしを確認）**
+| 用途 | ファイル | 撮影者 | 写真ページ | サイズ | 撮影地 |
+|---|---|---|---|---|---|
+| エリアガイド | `marunouchi-tokyo-station-red-brick-district.webp` | kiki（@yungchi1104） | https://unsplash.com/photos/a-large-building-in-the-middle-of-a-city-RnbQSysWOhY | 138KB | **丸の内（Tokyo Station, 1 Chome-9 Marunouchi, Chiyoda City）確認済み** |
+| ②商談 | `quiet-hotel-lounge-seating-interior.webp` | CHUTTERSNAP（@chuttersnap） | https://unsplash.com/photos/empty-brown-and-white-sofa-set-M5IcJmoe09M | 90KB | 不明（イメージ写真） |
+| ③ランチ | `bright-airy-restaurant-daylight-interior.webp` | Daniel（@unsplashbydan） | https://unsplash.com/photos/a-restaurant-with-tables-and-chairs-and-a-painting-on-the-wall-8BilbJReBqc | 123KB | 不明（イメージ写真） |
+| ④記念日 | `elegant-restaurant-chandelier-dinner.webp` | Nisa Yum（@nisayum） | https://unsplash.com/photos/elegant-restaurant-interior-with-ornate-chandeliers-and-dining-table-6gw962C695w | 144KB | 不明（イメージ写真） |
+
+いずれもライセンスはUnsplashライセンス。エリアガイド画像は撮影地が丸の内と確認できたためファイル名に地名を含めた。②③④は撮影地が確認できないためファイル名・注記に地名を入れず、本文先頭に既存書式の「※掲載写真はイメージです。特定の店舗・施設を撮影したものではありません。Photo by … on Unsplash」注記を付した（既存の`business-lounge-ginza.md`と同一書式。一覧カードは全サイト共通で記事タイトルをaltに用いる既存仕様を踏襲し、イメージ注記は記事本文側に置く）。エリアガイド画像は当初307KBだったため`sharp`（quality=64・effort=6）で再エンコードし138KBに最適化した。既存ホテルラウンジ基盤記事①の画像（`hotel-lounge-marunouchi-chiyoda-tokyo.webp`）は維持。
+
+**双方向内部リンク**：エリアガイド→①②③④（既存関連記事＋目的別カード＋目的別に探す、完全データ駆動で自動）、②③④→エリアガイド（本文内リンク）、①↔②（ハブ＆スポーク）、③↔④（新規intra-cluster）、②→①/`hotel-lounge-chiyoda`/`business-lounge-ginza`、③→`relaxing-lunch-restaurant-aoyama`、④→`anniversary-restaurant-ginza`/`anniversary-restaurant-aoyama`。既存→新規の逆リンクは文脈上自然な3本に限定（①ピラー→②、`anniversary-restaurant-ginza`→④、`relaxing-lunch-restaurant-aoyama`→③）。新規3記事は`area_slug: marunouchi`でL3行政エリアページ（`/stories/area/tokyo/chiyoda-ku/marunouchi/`）の関連記事にも自動掲載。
+
+**検証結果（ローカルビルド）**：`npm run build`成功（747 HTMLファイル・741から+6＝新規4ページ＋自動生成2ページ〈marunouchi×restaurant-dining L3・chiyoda-ku×restaurant-dining L2〉）。サイト全体でJSON-LD 3,224ブロック・パースエラー0件、内部リンク54,900件・リンク切れ0件、title/description/canonical重複0件。FAQ可視↔JSON-LD一致：5エリアガイド＋一覧ページ＋新規3記事＝9ページ全て5問・不一致0件（既存4エリアもQ1フォールバック変更後の一致を維持）。BreadcrumbList 4階層（Third Place Japan/Stories/東京エリアガイド/丸の内エリアガイド、記事はカテゴリ名解決）。sitemap.xmlに丸の内5URL登録。Pagefind：ja 191→**195**（+4：エリアガイド＋新規3記事）・en 29維持・計220→**224**（新hash `ja_fd3199a69b`）。トップ・フッター・一覧とも5エリア表示（丸の内5件目）。新着記事6件は丸の内3記事（12-11）が先頭、日付降順・slug重複排除。L3行政エリアページに商業エリア相互リンク自動表示。GA4（`click_internal_link`・`district_purpose_cards`〈district_slug=marunouchi・既存purpose_key〉・`district_latest_articles`）は既存テンプレートのため自動対応・新規カスタムディメンション不要。`venues.json`無変更・GBC/TPJセレクト/認証施設ページは共有ウィジェット（フッター・新着記事）の自動更新のみで施設情報・7軸スコア・JSON-LDは不変。**実機検証（Playwright chromium、作業用一時ディレクトリに単独インストール）**：6ページ（エリアガイド・一覧・トップ・新規3記事）×4幅（1280/430/390/375px）＝24通りで横スクロール0件・コンソールエラー0件。エリアガイドの1280px・390pxスクリーンショットで全セクションの正常レンダリングを目視確認（目的別カードのラグジュアリーデザイン・サムネイル表示・モバイル1カラム）。
+
+**作業時間**：STEP 3実装・検証＝開始2026-12-11 11:19:16／終了11:59:22（約40分）。工程内訳の目安：画像4点取得・最適化（約15分）／新規3記事執筆（約10分）／エリアガイド・テンプレート編集（約8分）／ビルド・静的検証（約3分）／Playwright導入・実機検証（約4分）。STEP 4（コミット・プッシュ・本番公開）は未実施。
+
+**本作業の範囲**：STEP 3のローカル実装・一括検証まで。コミット・プッシュ・本番公開はSTEP 4承認待ち。コミット時はCRLFのみの差分を戻し、Pagefind再生成ファイルと新規生成物のみを含める運用とする（既存の運用に準拠。footer-stories.njkの商業エリア一覧に丸の内が加わったことで、共通フッターを含む約692件のHTMLが再生成されるのは想定内）。英語版4記事・丸の内レストラン基盤記事・第6商業エリアは今回のスコープ外。
+
+**残課題**：存在しないURLのHTTP 200（ソフト404）共通課題は未修正（別プロジェクト。ローカルの`serve`では404を返すがCloudflare本番の挙動は別途管理）。英語版制作・丸の内レストラン基盤記事（ピラー）・GA4 DebugViewでの実クリック確認・GA4カスタムディメンション登録状況の確認・Pagefind旧ファイル整理は継続課題。
 
 ## 2026-12-07
 

@@ -366,7 +366,59 @@
       { "name": "日本橋", "url": "/stories/area/tokyo/chuo-ku/nihonbashi/", "area_slug": "nihonbashi" },
       { "name": "新橋", "url": "/stories/area/tokyo/minato-ku/shinbashi/", "area_slug": "shinbashi" }
     ],
-    "neighboring_districts": [],
+    "neighboring_districts": ["marunouchi"],
+    "published": true
+  },
+  {
+    "slug": "marunouchi",
+    "name": "丸の内",
+    "name_en": "Marunouchi",
+    "type": "commercial_area",
+    "summary": "丸の内は、東京都千代田区の皇居と東京駅に挟まれた商業エリアです。金融機関や大企業の本社が集まるビジネスの中枢でありながら、歴史ある赤煉瓦の東京駅駅舎や皇居外苑の緑、仲通りのショップやレストランが共存し、ビジネスと文化が交わる上質なサードプレイスが点在する街です。",
+    "administrative_refs": [
+      { "prefecture_slug": "tokyo", "city_slug": "chiyoda-ku", "area_slug": "marunouchi" }
+    ],
+    "pillar_article_slugs": [
+      "hotel-lounge-marunouchi"
+    ],
+    "purpose_article_slugs": [
+      "business-lounge-marunouchi",
+      "relaxing-lunch-restaurant-marunouchi",
+      "anniversary-restaurant-marunouchi"
+    ],
+    "venue_slugs": [],
+    "purpose_summary": "商談・打ち合わせ・ゆっくりランチ・記念日・一人時間・街歩きなど",
+    "purpose_intro": "丸の内でサードプレイスを選ぶ際に重視したい条件は、利用目的によって異なる。以下、3つの代表的な目的ごとの判断基準を紹介する。",
+    "purpose_cards": [
+      {
+        "key": "business-meeting",
+        "heading": "仕事・商談に利用する",
+        "keywords": ["座席の独立性", "会話のしやすさ", "東京駅からのアクセス"],
+        "description": "商談や打ち合わせでは、座席の独立性や会話のしやすさに加え、東京駅からのアクセスのよさが判断材料になる。特定の企業に属さない中立な空間が選べるこの街では、機密性の高い話題なら個室や会議室という選択肢も視野に入れたい。",
+        "article_slug": "business-lounge-marunouchi"
+      },
+      {
+        "key": "relaxing-lunch",
+        "heading": "ゆっくりランチを楽しむ",
+        "keywords": ["席間隔", "滞在のしやすさ", "食後の街歩き"],
+        "description": "ランチをゆっくり楽しむなら、席間隔や滞在のしやすさに加え、食後に街を歩ける立地かどうかも大切になる。平日と休日で表情が変わる丸の内では、混雑しにくい時間帯を選ぶことで、料理と会話に集中できる昼の時間を過ごしやすい。",
+        "article_slug": "relaxing-lunch-restaurant-marunouchi"
+      },
+      {
+        "key": "anniversary",
+        "heading": "記念日・特別な日を過ごす",
+        "keywords": ["空間の特別感", "料理とおもてなし", "予約時の確認"],
+        "description": "記念日や誕生日など特別な時間を過ごす場所には、空間の特別感や料理・おもてなしの質が求められる。歴史ある駅舎と現代的な街並みが重なる丸の内では、食事の前後の街歩きまで含めて、記憶に残る一日を演出しやすい。",
+        "article_slug": "anniversary-restaurant-marunouchi"
+      }
+    ],
+    "thumbnail": "/assets/images/articles/marunouchi-tokyo-station-red-brick-district.webp",
+    "related_categories": ["hotel-lounge", "restaurant-dining"],
+    "neighboring_areas": [
+      { "name": "有楽町", "url": "/stories/area/tokyo/chiyoda-ku/yurakucho/", "area_slug": "yurakucho" },
+      { "name": "日本橋", "url": "/stories/area/tokyo/chuo-ku/nihonbashi/", "area_slug": "nihonbashi" }
+    ],
+    "neighboring_districts": ["ginza"],
     "published": true
   }
 ]

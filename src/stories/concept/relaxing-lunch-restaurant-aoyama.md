@@ -3,7 +3,7 @@ layout: article.njk
 title: 青山でゆっくりランチを楽しめるレストランの選び方｜滞在時間と席間隔の条件
 description: 青山でゆっくりランチを楽しめるレストランを選ぶには、滞在時間・席間隔・周辺施設との動線が目安になる。アートとビジネスが共存するこの街の視点から、Third Place Japanがサードプレイスとしての選び方を解説する。
 date: 2026-11-26
-modified: 2026-12-07
+modified: 2026-12-11
 tags:
   - articles
   - レストラン・ダイニング
@@ -66,4 +66,4 @@ Third Place Japan（サードプレイスジャパン）は、居心地・静け
 
 ## まとめ
 
-青山でゆっくりランチを楽しめるレストランを選ぶ軸は、滞在時間のルール、席間隔、周辺施設との動線という3条件に集約される。青山一丁目駅周辺のオフィス街と外苑前駅周辺のギャラリー街では利用シーンの性格が異なり、仕事の合間かギャラリー巡りの延長かによっても、選ぶべき店の条件は変わる。Third Place Japanは、こうした空間を7軸評価で継続的に見つめ、サードプレイスとしての価値を記録している。青山でのビジネス利用については[青山で静かに商談・ミーティングできるカフェの選び方](/stories/cafe-specialty-coffee/business-meeting-cafe-aoyama/)、アート鑑賞との組み合わせ方は[青山でアートとカフェを楽しむ過ごし方](/stories/cafe-specialty-coffee/art-gallery-cafe-aoyama/)、青山という街全体のウェルネス文化については[青山でスパとサードプレイスを重ねる](/stories/spa-sauna-wellness/aoyama-spa-third-place/)、料理・空間・利用目的から青山のレストラン全体を選ぶ視点は[青山のレストランガイド](/stories/restaurant-dining/aoyama/)、エリア全体のガイドは[青山エリアガイド](/stories/district/aoyama/)で紹介している。
+青山でゆっくりランチを楽しめるレストランを選ぶ軸は、滞在時間のルール、席間隔、周辺施設との動線という3条件に集約される。青山一丁目駅周辺のオフィス街と外苑前駅周辺のギャラリー街では利用シーンの性格が異なり、仕事の合間かギャラリー巡りの延長かによっても、選ぶべき店の条件は変わる。Third Place Japanは、こうした空間を7軸評価で継続的に見つめ、サードプレイスとしての価値を記録している。青山でのビジネス利用については[青山で静かに商談・ミーティングできるカフェの選び方](/stories/cafe-specialty-coffee/business-meeting-cafe-aoyama/)、アート鑑賞との組み合わせ方は[青山でアートとカフェを楽しむ過ごし方](/stories/cafe-specialty-coffee/art-gallery-cafe-aoyama/)、青山という街全体のウェルネス文化については[青山でスパとサードプレイスを重ねる](/stories/spa-sauna-wellness/aoyama-spa-third-place/)、料理・空間・利用目的から青山のレストラン全体を選ぶ視点は[青山のレストランガイド](/stories/restaurant-dining/aoyama/)、エリア全体のガイドは[青山エリアガイド](/stories/district/aoyama/)で紹介している。ビジネス街で落ち着いた昼の時間を過ごしたい場合は[丸の内でゆっくりランチを楽しめるレストランの選び方](/stories/restaurant-dining/relaxing-lunch-restaurant-marunouchi/)も参考になる。
