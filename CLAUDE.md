@@ -3354,7 +3354,14 @@ TPJについて：TPJ編集長 / TPJ編集部 / TPJ公式ガイドライン / �
 
 **変更ファイル一覧**：`src/_data/venues.json`・`src/_layouts/venue.njk`・`src/_layouts/venue-en.njk`・`src/_includes/venue-purpose-highlights.njk`・`CLAUDE.md`＋ビルド生成物（`public/`配下のGBC JA/EN施設ページ等）
 
-**予定時間・実績時間**：予定20〜30分／実績 約25分（12:35:45→13:01:05・ローカル実装＋検証）。STEP 4（コミット・プッシュ・本番公開）は未実施・承認待ち。
+**予定時間・実績時間**：STEP 3（ローカル実装＋検証）予定20〜30分／実績 約25分（12:35:45→13:01:05）。STEP 4（最終確認＋コミット＋プッシュ＋本番公開＋バッジ安全化＋last_verified_date更新）予定5〜10分／実績 約11分（13:08:36→13:19:57）。
+
+**STEP 4（本番公開）実施結果（2026-12-11）**：
+- コミット：`c887a4d6fd3367888c600b2ce202f00cf9b4c574`（`feat: add vegan dining information to GBC venue profiles`）＋`ce43535f6c6c326f951be297b63d0cb5a84fafd7`（`chore: update GBC last_verified_date to 2026-12-11 for vegan info update`）。origin/mainへfast-forwardプッシュ（`a3b5b7716..c887a4d6f..ce43535f6`）。プッシュ後 local HEAD=origin/main・ahead/behind 0/0・working tree clean
+- 更新日：施設情報の更新日＝2026-12-11（`last_verified_date`に反映）。公開日・認証日（`certified_date`2026-06-15）・Flagshipグレードは維持
+- バッジ安全化（§5対応）：設備バッジ表示条件を`diet_vegan_confirmed and tags含む「ヴィーガン」`の両方必須に変更し、確認フラグなしでタグのみ登録した施設が「ヴィーガン対応」と誤表示されないようにした（GBCは両方trueのため出力不変）
+- 本番確認（Cloudflare Pages・push後約1分で反映・本番HTMLによる間接確認）：GBC JA/ENともHTTP 200、JSON-LD 5ブロック・パースエラー0件、ヴィーガンバッジ・タグ・カード・本文・FAQ（ja19/en20・可視↔JSON-LD一致・vegan各1問）・関連記事リンク（EN版はJAフォールバック＋「English version is not yet available」注記）を確認。最終確認日=2026-12-11、AggregateRating（JA 8.4/10 count=1）・Review・認証日・Flagship・予約/電話/メニュー/地図CTAは不変。目的別カードはJA12枚・EN7枚。canonical自己参照・hreflang相互3タグ維持。Pagefind ja195/en29/計224で不変（施設ページは元々索引対象外）。他44施設は出力バイト不変
+- Cloudflareダッシュボードのデプロイ履歴は本セッションから直接取得していない（本番HTML・JSON-LDによる間接確認）
 
 **残課題**：EN版ヴィーガン記事（現状はJAフォールバック＋注記）／GBCヴィーガンの正式メニュー確定後の個別料理名・原材料の掲載可否判断／GA4 DebugView実イベント確認（継続課題）。
 
