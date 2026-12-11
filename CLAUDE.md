@@ -3354,9 +3354,55 @@ TPJについて：TPJ編集長 / TPJ編集部 / TPJ公式ガイドライン / �
 
 **作業時間**：STEP 3実装・検証＝開始2026-12-11 11:19:16／終了11:59:22（約40分）。工程内訳の目安：画像4点取得・最適化（約15分）／新規3記事執筆（約10分）／エリアガイド・テンプレート編集（約8分）／ビルド・静的検証（約3分）／Playwright導入・実機検証（約4分）。STEP 4（コミット・プッシュ・本番公開）は未実施。
 
-**本作業の範囲**：STEP 3のローカル実装・一括検証まで。コミット・プッシュ・本番公開はSTEP 4承認待ち。コミット時はCRLFのみの差分を戻し、Pagefind再生成ファイルと新規生成物のみを含める運用とする（既存の運用に準拠。footer-stories.njkの商業エリア一覧に丸の内が加わったことで、共通フッターを含む約692件のHTMLが再生成されるのは想定内）。英語版4記事・丸の内レストラン基盤記事・第6商業エリアは今回のスコープ外。
+**STEP 4（コミット・プッシュ・本番公開）実施結果（2026-12-11）**：
+- コミット：`715cf084e8ce622e9cfb79a21497b9493fc9d383`（`feat: add Marunouchi district guide and three purpose articles`）。origin/mainへfast-forwardプッシュ（`b0c8d17cc..715cf084e`）。プッシュ後 local HEAD=origin/main・ahead/behind 0/0・working tree clean を確認
+- ステージ内容：src 10ファイル（CLAUDE.md・districts.json・index.njk・list.njk・新規3記事・編集3記事〈hotel-lounge-marunouchi/anniversary-restaurant-ginza/relaxing-lunch-restaurant-aoyama〉）＋新規HTML 6＋新規画像4＋Pagefind再生成。692件のHTML差分はすべて実内容差分（`git diff --ignore-cr-at-eol`でCRLFのみの差分0件・autocrlf=input）で、フッターと記事サイドバーの「最新記事」ウィジェットが最新3記事を反映した正当なデータ駆動差分。削除ファイル0件
+- 本番確認（Cloudflare Pages・push後約1分で反映）：新規4ページ＋既存ピラー＋自動生成2ページの計8URLがHTTP 200・canonical自己参照・JSON-LDパースエラー0件・FAQ各5問・BreadcrumbList正常。既存ピラーは datePublished=2026-07-02 維持／dateModified=2026-12-11、新規3記事は datePublished=dateModified=2026-12-11。本番Pagefindハッシュ（ja_fd3199a69b／en_1f288a3f7b・ja195/en29/計224）がローカル最終ビルドと完全一致。sitemapに丸の内5URL登録。トップ・一覧・フッター5エリア表示、銀座⇔丸の内・千代田区丸の内L3⇔商業エリアの相互リンク、画像4点のHTTP 200配信を本番で確認
+- Cloudflareのデプロイ管理画面情報は本セッションから直接取得していない。上記は本番HTML・画像・Pagefind・sitemapによる間接確認である（ダッシュボードのデプロイ履歴確認とは区別する）
+- 英語版4記事・丸の内レストラン基盤記事・第6商業エリアは今回のスコープ外
 
 **残課題**：存在しないURLのHTTP 200（ソフト404）共通課題は未修正（別プロジェクト。ローカルの`serve`では404を返すがCloudflare本番の挙動は別途管理）。英語版制作・丸の内レストラン基盤記事（ピラー）・GA4 DebugViewでの実クリック確認・GA4カスタムディメンション登録状況の確認・Pagefind旧ファイル整理は継続課題。
+
+### AI記事制作エージェント開発への引き継ぎ（2026-12-11記録）
+
+2026-12-12・13の2日間（計14時間）で予定されているAI記事制作エージェント自社実証版の構築に向けた、今回の丸の内プロジェクト実績に基づく引き継ぎ情報。**本項は記録のみで、エージェント開発には未着手。**
+
+**1. 実績時間（商業エリア1件＋目的別記事3本＋既存基盤記事再利用の場合）**
+- STEP 1（監査・設計）：会話往復で実施（純作業時間は約30〜40分相当）
+- STEP 3（画像4点＋記事3本＋テンプレート編集＋全検証）：**約40分**（11:19→11:59）
+- STEP 4（差分精査＋コミット＋プッシュ＋本番確認）：**約12分**（12:08→12:20）
+- 画像取得・最適化（4点・検索/撮影地確認/目視/WebP最適化含む）：約15分（STEP 3の内数）
+- 新規3記事執筆：約10分（STEP 3の内数）
+
+**2. 既存基盤記事の再利用による重複回避（最重要の設計教訓）**
+新規エリア着手時、`find src/stories -iname "*{slug}*"`・`grep -rl "area_slug: {slug}"`で既存の同主題ピラー記事の有無を**最初に**確認する工程を必須化した（「新規商業エリア追加時の標準フロー」ステップ0）。丸の内では`hotel-lounge-marunouchi`が既存だったため新規作成せず再利用し、カニバリゼーションを回避した。エージェントは「エリア＋業種」の組み合わせで既存記事DBを引く重複チェックを最初の判断ノードに組み込むべき。
+
+**3. 商業エリア追加時のテンプレート分岐（自動化の主対象）**
+`district/index.njk`は現在、8箇所の`{% elif item.slug == %}`ハードコード分岐で本文・description・FAQ・まとめを出し分ける方式（`grep -n "item.slug ==" src/stories/district/index.njk`で機械的に洗い出せる）。1エリア追加につき8箇所の手編集が発生する。エージェント化する場合、この8箇所は「エリア固有の本文・FAQ回答」をdistricts.json側の`body`/`faq`フィールドに持たせる完全データ駆動方式に移行すれば、テンプレート編集を0にできる（CLAUDE.md既記載の将来課題）。一方`list.njk`・トップ・フッター・sitemap・L3相互リンク・GA4・新着記事・目的別カードは既に完全データ駆動で、districts.jsonへの追加だけで自動反映される（手編集不要）。
+
+**4. FAQ一元管理の改善候補**
+`list.njk`は`faqItems`配列を単一データソースとして可視FAQとJSON-LDの両方を生成する良い設計（値のズレが構造的に発生しない）。一方`district/index.njk`はFAQ Q1・Q3がハードコード分岐で可視・JSON-LDに**別々に**記述されており、文言一致を人手で担保している（今回Q1に汎用フォールバックを追加）。エージェント化の際は、`index.njk`のFAQも`list.njk`型の単一データソース方式に統一すると、可視↔JSON-LD不一致リスクを構造的に排除できる。
+
+**5. Playwright検証の実施方法（再利用可）**
+プロジェクトにPlaywrightは常設せず、作業用一時ディレクトリに`npm i playwright && npx playwright install chromium`で単独導入（chromium-headless-shell 約126MB・導入約1分）。`npx serve public -l 5055`でローカル配信し、ヘッドレスで対象ページ×幅（1280/430/390/375）を巡回して`document.scrollingElement.scrollWidth > innerWidth`（横スクロール）と`console error`を機械判定。lazy-load画像はスクショ前に`img.loading='eager'`へ変更し全画像のload完了を待つ。スクリプトはスクラッチパッドの`pwcheck.js`／`shot2.js`が雛形。
+
+**6. 再利用可能な検証スクリプト（スクラッチパッドに雛形あり）**
+- `verify.js`：public全HTMLのJSON-LDパース・title/description/canonical重複・内部リンク切れを一括検証（サイト全体）
+- `faqcheck.js`：FAQPage JSON-LDの各Q&Aが可視HTMLに存在するか（空白・タグ正規化後の包含判定）を検証
+- `prodcheck.js`：本番URLをfetchしてJSON-LD型・パース・FAQ件数・datePublished/dateModified・H1を確認
+- `pwcheck.js`／`shot2.js`：Playwrightレスポンシブ検証・スクリーンショット
+- 画像：`dev-tools/unsplash-search.js`＋`.claude/skills/unsplash-image-finder/`（検索）、`/photos/{id}`詳細取得で`location`（撮影地）確認、`download_location`追跡、`sharp`で1280×720 WebP・200KB以下に最適化（unsplash直のwebpエンコーダより`sharp` quality=64/effort=6の方が圧縮効率が高い場面があった）
+
+**7. 手作業と自動化済み作業の区分**
+- **すでに自動（データ駆動・手編集不要）**：トップ/一覧/フッター/sitemap/Pagefind/L3相互リンク/目的別カード/新着記事/GA4計測/BreadcrumbList/BlogPosting/FAQPage（記事はextractFAQ）
+- **現状は手作業**：①エリアコンセプト・固有の核の言語化（STEP 1相当の調査・差別化設計）②`district/index.njk`の8箇所分岐の本文執筆 ③目的別記事3本の本文執筆 ④画像4点の検索・撮影地確認・目視・最適化 ⑤既存→新規の逆リンクを文脈上自然な箇所に限定して挿入 ⑥公開前の各種機械検証の判断
+
+**8. 時間短縮につながる改善候補**
+- `district/index.njk`の8箇所分岐を`districts.json`の`body`/`faq`フィールド化（完全データ駆動）→テンプレート手編集を0に
+- `index.njk`のFAQを`list.njk`型の単一データソース方式に統一→可視↔JSON-LD不一致チェックを不要に
+- 上記検証スクリプト群を`dev-tools/`に常設化し、`npm run verify`等のワンコマンド化（現状はスクラッチパッドに都度生成）
+- Unsplash画像の撮影地確認・最適化・注記生成を1スクリプトにパイプライン化
+- 既存記事DBに対する「エリア×業種」重複チェックの自動化（ステップ0の機械化）
 
 ## 2026-12-07
 
